@@ -1,8 +1,8 @@
 # herdr-vipicker
 
-Two small fzf pickers for [herdr](https://herdr.dev): jump to a workspace (or open one from your zoxide directories), and jump to a running agent with a live preview of its output.
+Two small fzf pickers with vim-like keys for [herdr](https://herdr.dev): jump to a workspace (or open one from your zoxide directories), and jump to a running agent with a live preview of its output.
 
-- **Nothing to build.** About 200 lines of bash on top of fzf, jq and zoxide. No Go, Rust or Node toolchain, no build step: `herdr plugin install` and it works.
+- **Nothing to build.** Under 300 lines of bash on top of fzf, jq and zoxide. No Go, Rust or Node toolchain, no build step: `herdr plugin install` and it works.
 - **Easy to change.** The whole plugin is a few short scripts. Read them in a few minutes and adapt them to your setup.
 - **fzf as you know it.** Matching and ranking are fzf's own, tuned so that the entry you mean comes first.
 - **Vim-like keys.** The pickers open in a normal mode: move with `j`/`k` (`g`/`G` for first/last), press `/` to search, and `esc` to stop searching. No modifier keys needed.
@@ -34,7 +34,7 @@ Both pickers start in a vim-like "normal mode":
 | `j` / `k` | move down / up |
 | `g` / `G` | first / last |
 | `/` | show the input and fuzzy search (then `j`/`k`/`q` are typed as text) |
-| `esc` | hide the input (in normal mode: quit) |
+| `esc` | clear the query and hide the input (in normal mode: quit) |
 | `enter` | select |
 | `q` | quit |
 
@@ -46,7 +46,7 @@ Search results are ranked: the best match comes first, and equal matches keep th
 - [fzf](https://github.com/junegunn/fzf) **0.59.0** or later (uses `--no-input`, `show-input` / `hide-input` and `$FZF_INPUT_STATE`)
 - [jq](https://jqlang.org) (1.6 or later)
 - [zoxide](https://github.com/ajeetdsouza/zoxide), for the workspace picker
-- bash, and git (optional, used to detect worktrees)
+- bash, and git 2.31 or later (optional, used to detect worktrees)
 - A [Nerd Font](https://www.nerdfonts.com), for the icons
 - macOS or Linux
 
@@ -63,6 +63,14 @@ To try a local checkout instead:
 ```sh
 herdr plugin link /path/to/herdr-vipicker
 ```
+
+To update an installed plugin to the latest version:
+
+```sh
+herdr plugin update isseii10.herdr-vipicker
+```
+
+A linked checkout is not updated by this; pull it with git instead.
 
 ## Uninstall
 
